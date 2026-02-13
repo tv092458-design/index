@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Angry Bird 🥺</title>
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+overflow:hidden;
+}
+
+.page{
+display:none;
+height:100vh;
+width:100%;
+position:absolute;
+top:0;
+left:0;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+color:white;
+}
+
+#page1{background:linear-gradient(135deg,#ff758c,#ff7eb3);}
+#page2{background:linear-gradient(135deg,#ff9a9e,#fad0c4); overflow:auto;}
+#page3{background:linear-gradient(135deg,#84fab0,#8fd3f4);}
+
+img{
+max-width:250px;
+border-radius:20px;
+margin-bottom:20px;
+}
+
+.arrow{
+font-size:50px;
+cursor:pointer;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+}
+
+.yes{background:white;color:#ff4d6d;}
+.no{background:black;color:white;position:absolute;}
+
+.back{
+position:fixed;
+left:10px;
+top:10px;
+cursor:pointer;
+font-size:18px;
+}
+
+.emoji{
+position:absolute;
+font-size:28px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+.gift{
+font-size:80px;
+cursor:pointer;
+margin-top:20px;
+}
+
+#choco{display:none;}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<img src="angrybird.png">
+<h2>HEY ANGRY BIRD 🥺😭<br>There is a message for you 💌</h2>
+<div class="arrow" onclick="showPage(2)">⬇</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<div class="back" onclick="showPage(1)">⬅ Back</div>
+
+<div style="max-width:800px;line-height:1.7;">
+Hey ANGRY BIRD🫣 Okay listen… before you roll your eyes at me 😅 I know I messed up. Thori si galti ho gayi… ya shayad thori zyada 🥲 But I promise meri intention kabhi bhi tumhe hurt karne ki nahi thi.mai bs apna mood theek hone ka wait kar raha tha bcs mai apni wajah se tumhera nhi karna chahta tha🥺🥺🥺🥺 And yk how stupid i am so galti ho gayi 🤦‍♂️ But don’t don’t you think ke you don’t matter for me or I don’t care about you You matter to me more than anyone, more than arguments, more than ego. So officially announcing… I am really,really sorryyyyy 🥺😭 Agar gussa ho to theek hai, par please mujhe se naraz nhi hoo🥺🥺 Don’t go anywhere 🥺 Ghussa karlo daant lo Chammat bhi laga do Par apna mood theek karo😭😭😭 So Deal? Tum meri pita kardo ya ghussa par Tum smile karo… main dobara aisi galti nahi karunga ❤️ — From your stupid/dumb/idiot
+<br><br>
+<h2>PLEASE FORGIVE MEE😭😭😭😭😭</h2>
+</div>
+
+<div>
+<button class="yes" onclick="showPage(3)">YES 💖</button>
+<button class="no" onmouseover="move(this)">NO 😭</button>
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<div class="back" onclick="showPage(2)">⬅ Back</div>
+
+<h2>YAYYYYY 😭❤️ I promise agye se aisa nhi hoga💖😭✨💗✨😭🥹</h2>
+
+<img src="angrybird.png" width="200">
+
+<div class="gift" onclick="document.getElementById('choco').style.display='block'">
+🎁
+</div>
+
+<div id="choco">
+<br>
+<img src="chocolate.png" width="300">
+<p>RIGHT NOW MAI KUCH DAI NHI SAKTA TO ABHI IS SAY HE KAAM CHALA LO😭😭😭😭😭</p>
+</div>
+
+</div>
+
+<script>
+function showPage(num){
+document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+document.getElementById("page"+num).style.display="flex";
+addEmojis(num);
+}
+
+function move(btn){
+btn.style.top=Math.random()*80+"vh";
+btn.style.left=Math.random()*80+"vw";
+}
+
+function addEmojis(page){
+document.querySelectorAll(".emoji").forEach(e=>e.remove());
+for(let i=0;i<15;i++){
+let e=document.createElement("div");
+e.className="emoji";
+e.innerHTML = (page==3) ? "😋🥳" : "🥺😭";
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(e);
+}
+}
+
+showPage(1);
+</script>
+
+</body>
+</html>
